@@ -1,52 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-learning Portal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E‑Learning Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(120deg, #667eea, #764ba2);
-      color: white;
-      text-align: center;
-      padding: 50px;
+    :root{
+      --bg:#f6f8fc;
+      --card:#ffffff;
+      --ink:#0f172a;
+      --muted:#475569;
+      --primary:#1e3a8a;
+      --primary-2:#334155;
+      --accent:#2f64ff;
+      --ring: rgba(47,100,255,.25);
+      --radius: 18px;
     }
-    .container {
-      background: rgba(0,0,0,0.5);
-      padding: 30px;
-      border-radius: 15px;
-      max-width: 600px;
-      margin: auto;
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial,sans-serif;
+      color:var(--ink);
+      background:linear-gradient(120deg,#667eea, #764ba2);
     }
-    a {
-      display: block;
-      margin: 10px;
-      padding: 10px;
-      background: #6dd5ed;
-      color: #000;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    a:hover {
-      background: #fff;
-      color: #764ba2;
-    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1140px;margin:0 auto;padding:20px 24px}
+
+    /* NAVBAR */
+    .nav{position:sticky;top:0;z-index:50;background:transparent}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:calc(var(--radius) + 6px);background:var(--card);box-shadow:0 8px 30px rgba(2,8,23,.06)}
+    .brand{font-weight:800;color:var(--primary);font-size:1.15rem}
+    .nav ul{display:flex;gap:26px;list-style:none;padding:0;margin:0}
+    .nav a.link{color:var(--primary-2);font-weight:500}
+    .btn{padding:.7rem 1rem;border-radius:12px;border:1px solid #e5e7eb;background:#f8fafc;color:#0f172a;font-weight:600;cursor:pointer}
+    .btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;margin-top:28px}
+    .eyebrow{font-size:.85rem;color:#334155;background:#eef2ff;font-weight:700;display:inline-block;padding:6px 12px;border-radius:999px}
+    h1{font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.1;margin:14px 0 12px}
+    .lead{font-size:1.05rem;color:var(--muted);max-width:48ch}
+    .cta{display:flex;gap:14px;align-items:center;margin-top:18px}
+
+    /* FEATURES */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .feature{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:16px;padding:16px 18px;border:1px solid #eef2f7}
+    .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eef2ff}
+    .feature h3{margin:0 0 4px;font-size:1rem}
+    .feature p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* LOGIN */
+    .login-form{text-align:center;background:rgba(0,0,0,0.5);padding:30px;border-radius:15px;max-width:600px;margin:30px auto;color:#fff}
+    input[type="text"], input[type="password"] {padding:10px;margin:10px;width:80%;max-width:300px;border-radius:6px;border:none;font-size:16px}
+    button {padding:10px 20px;background-color:#6dd5ed;color:#000;border:none;border-radius:6px;font-size:16px;cursor:pointer}
+    button:hover {background-color:#fff;color:#764ba2}
+    .hidden {display:none}
+
+    canvas{max-width:600px;margin:20px auto;background:#fff;border-radius:12px;padding:10px}
+
+    footer{margin:36px 0 10px;color:#fff;font-size:.9rem;text-align:center}
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Welcome to E-learning Portal</h1>
-    <p>Choose a course to start learning:</p>
-    
-    <a href="#">HTML Basics</a>
-    <a href="#">CSS Styling</a>
-    <a href="#">JavaScript Essentials</a>
-    <a href="#">Python Programming</a>
-    
-    <p style="margin-top:20px;">Contact: elearning@email.com</p>
+
+  <!-- NAV -->
+  <header class="nav container">
+    <div class="nav-inner">
+      <div class="brand">E‑LEARNING</div>
+      <nav>
+        <ul>
+          <li><a class="link" href="#about">About</a></li>
+          <li><a class="link" href="#courses">Courses</a></li>
+          <li><a class="link" href="#blog">Blog</a></li>
+          <li><a class="link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#login">Login</a>
+    </div>
+  </header>
+
+  <!-- LOGIN SECTION -->
+  <div class="login-form" id="loginSection">
+    <h2>Student Login</h2>
+    <p>Enter your credentials to log in:</p>
+    <input type="text" id="username" placeholder="Username/Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+    <button onclick="handleLogin()">Login</button>
+    <p id="loginError" style="color: red; margin-top: 10px;"></p>
   </div>
+
+  <!-- DASHBOARD -->
+  <main class="container hidden" id="dashboardSection">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Learn anywhere</span>
+        <h1>Welcome to E‑learning Portal</h1>
+        <p class="lead">Choose a course to start learning and track your performance.</p>
+        <div class="cta">
+          <a class="btn primary" href="#">HTML Basics</a>
+          <a class="btn primary" href="#">CSS Styling</a>
+          <a class="btn primary" href="#">JavaScript Essentials</a>
+          <a class="btn primary" href="#">Python Programming</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Key benefits">
+      <article class="feature">
+        <div class="icon"></div>
+        <div>
+          <h3>Expert Instruction</h3>
+          <p>Find the best instructors across technology, business, design, and more.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="icon"></div>
+        <div>
+          <h3>Lifetime Access</h3>
+          <p>Learn at your own pace. Your courses never expire.</p>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="icon"></div>
+        <div>
+          <h3>Certification</h3>
+          <p>Earn shareable certificates upon completion.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard">
+      <h2 style="color:white;text-align:center">Performance Dashboard</h2>
+      <canvas id="itemTypesChart"></canvas>
+    </section>
+
+    <footer>
+      © <span id="y"></span> E‑Learning. All rights reserved. Contact: elearning@email.com
+    </footer>
+  </main>
+
+  <script>
+    const users = {"student":"1234","admin":"admin123","teacher":"teach456"};
+    function handleLogin(){
+      const username=document.getElementById("username").value;
+      const password=document.getElementById("password").value;
+      if(users[username] && users[username]===password){
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("dashboardSection").classList.remove("hidden");
+        loadChart();
+      } else {
+        document.getElementById("loginError").innerText="Invalid credentials. Try 'student' / '1234' or 'admin' / 'admin123' or 'teacher' / 'teach456'";
+      }
+    }
+    function loadChart(){
+      const ctx=document.getElementById('itemTypesChart').getContext('2d');
+      new Chart(ctx,{
+        type:'doughnut',
+        data:{
+          labels:['HTML Basics','CSS Styling','JavaScript Essentials','Python Programming'],
+          datasets:[{data:[12,5,8,10],backgroundColor:['#17becf','#2ca02c','#9467bd','#ff7f0e']}]
+        },
+        options:{plugins:{legend:{position:'right'}}}
+      });
+    }
+    document.getElementById('y').textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
+
